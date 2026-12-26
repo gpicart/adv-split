@@ -1,12 +1,9 @@
 # Changelog
 
-## Unreleased
-
-- With MOVESETS on ADVANCE no starter has an attack of its own type at level 5, so the first rival has none either: Bulbasaur's Vine Whip, Squirtle's and Mudkip's Water Gun and Torchic's Ember are learned at level 6.
-
 ## 1.0.1 (2026-12-26)
 
 - The game's OPTION screen has an ADVANCE MOVES row, with the options of every part installed on one page. A change that waits for the next start of the game says NEXT START. The options are still in MODS too, with the same values.
+- With MOVESETS on ADVANCE no starter has an attack of its own type at level 5, so the first rival has none either: Bulbasaur's Vine Whip, Squirtle's and Mudkip's Water Gun and Torchic's Ember are learned at level 6.
 
 ## 1.0.0 (2026-12-25)
 
