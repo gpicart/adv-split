@@ -5,7 +5,7 @@
 return {
   levels = {
     BULBASAUR = { -- 1, SV
-      {1, "TACKLE"}, {1, "GROWL"}, {4, "VINE_WHIP"}, {8, "GROWTH"},
+      {1, "TACKLE"}, {1, "GROWL"}, {6, "VINE_WHIP"}, {8, "GROWTH"},
       {12, "LEECH_SEED"}, {15, "RAZOR_LEAF"}, {19, "POISONPOWDER"},
       {19, "SLEEP_POWDER"}, {21, "VENOSHOCK"}, {27, "TAKE_DOWN"},
       {28, "SEED_BOMB"}, {31, "SWEET_SCENT"}, {34, "SYNTHESIS"},
@@ -49,7 +49,7 @@ return {
       {58, "FIRE_SPIN"}, {60, "HURRICANE"}, {65, "FLARE_BLITZ"},
     },
     SQUIRTLE = { -- 7, SV
-      {1, "TACKLE"}, {1, "TAIL_WHIP"}, {5, "WATER_GUN"}, {7, "BUBBLE"},
+      {1, "TACKLE"}, {1, "TAIL_WHIP"}, {6, "WATER_GUN"}, {7, "BUBBLE"},
       {9, "WITHDRAW"}, {13, "AQUA_JET"}, {14, "RAPID_SPIN"}, {19, "BITE"},
       {24, "WATER_PULSE"}, {28, "PROTECT"}, {31, "DARK_PULSE"},
       {33, "RAIN_DANCE"}, {38, "AQUA_TAIL"}, {42, "SHELL_SMASH"},
@@ -1740,7 +1740,7 @@ return {
       {47, "SCREECH"}, {55, "ENDEAVOR"}, {55, "DRAGON_PULSE"},
     },
     TORCHIC = { -- 255, SV
-      {1, "SCRATCH"}, {1, "GROWL"}, {5, "EMBER"}, {9, "QUICK_ATTACK"},
+      {1, "SCRATCH"}, {1, "GROWL"}, {6, "EMBER"}, {9, "QUICK_ATTACK"},
       {14, "FLAME_CHARGE"}, {18, "DETECT"}, {23, "SAND_ATTACK"},
       {25, "FIRE_SPIN"}, {27, "AERIAL_ACE"}, {32, "SLASH"}, {37, "BOUNCE"},
       {41, "FOCUS_ENERGY"}, {46, "FLAMETHROWER"}, {50, "FEATHERDANCE"},
@@ -1762,7 +1762,7 @@ return {
       {63, "BRAVE_BIRD"},
     },
     MUDKIP = { -- 258, SV
-      {1, "TACKLE"}, {1, "GROWL"}, {4, "WATER_GUN"}, {8, "ROCK_SMASH"},
+      {1, "TACKLE"}, {1, "GROWL"}, {6, "WATER_GUN"}, {8, "ROCK_SMASH"},
       {12, "ROCK_THROW"}, {15, "PROTECT"}, {19, "SUPERSONIC"},
       {23, "WATER_PULSE"}, {27, "ROCK_SLIDE"}, {31, "TAKE_DOWN"},
       {33, "WHIRLPOOL"}, {34, "AMNESIA"}, {36, "LIQUIDATION"}, {38, "SURF"},
