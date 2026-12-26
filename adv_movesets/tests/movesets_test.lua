@@ -47,6 +47,21 @@ check(has(data.levels.PLUSLE, "SPARK"), "Plusle keeps Spark (own-type attack the
 check(has(data.levels.GYARADOS, "BITE") == 20, "Gyarados learns Bite on evolving, at 20")
 check(has(data.levels.BULBASAUR, "TACKLE") == 1, "Bulbasaur starts with Tackle")
 check(data.levels.DITTO[1][2] == "TRANSFORM" and #data.levels.DITTO == 1, "Ditto only Transform")
+-- No starter has an attack of its own type at level 5, the first rival's.
+local STARTERS = {
+  BULBASAUR = "VINE_WHIP", CHARMANDER = "EMBER", SQUIRTLE = "WATER_GUN",
+  CHIKORITA = "RAZOR_LEAF", CYNDAQUIL = "EMBER", TOTODILE = "AQUA_JET",
+  TREECKO = "ABSORB", TORCHIC = "EMBER", MUDKIP = "WATER_GUN",
+}
+for name, attack in pairs(STARTERS) do
+  check((has(data.levels[name], attack) or 0) >= 6, name .. ": " .. attack .. " from level 6")
+  for _, row in ipairs(data.levels[name]) do
+    if row[1] < 6 then
+      check(({ TACKLE = 1, SCRATCH = 1, POUND = 1, GROWL = 1, LEER = 1, TAIL_WHIP = 1 })[row[2]],
+        name .. ": " .. row[2] .. " before level 6")
+    end
+  end
+end
 
 -- split and union.
 local first, rest = Movesets.split({ { 1, "A" }, { 1, "B" }, { 5, "C" } })

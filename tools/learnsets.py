@@ -30,6 +30,8 @@ Rules (docs/dev/moves-plan.md, PR 8):
      "none" keeps nothing; "all" keeps every one.
   6. A strong new move is not learned early: NEW_FLOOR gives the lowest
      level by power (a move learned on evolving keeps its level).
+  7. A starter learns no attack of its own type before STARTER_FLOOR, so
+     the first rival, at level 5, has none either.
 """
 import argparse
 import csv
@@ -44,6 +46,10 @@ PACE_MIN = 0.8
 PACE_MAX = 2.0
 LAST_MOVE = 354
 NEW_FLOOR = [(120, 45), (100, 38), (90, 32), (80, 28)]  # power, level
+STARTERS = {1, 4, 7, 152, 155, 158, 252, 255, 258}  # Pokedex numbers
+STARTER_FLOOR = 6
+STARTER_TYPES = {"4": "POISON", "10": "FIRE", "11": "WATER",
+                 "12": "GRASS"}  # moves.csv type_id
 
 
 def read_csv(path):
@@ -86,7 +92,8 @@ def read_dump(path):
 
 
 def read_new_moves(ids_path, moves_csv):
-    """name -> {"id": PokeAPI id or None, "power"} of the new moves."""
+    """name -> {"id": PokeAPI id or None, "power", "type"} of the new
+    moves; the type only among STARTER_TYPES."""
     with open(ids_path) as f:
         body = f.read().split("Ids.LIST = {")[1].split("\n}")[0]
     known = {r["identifier"].upper().replace("-", "_"): r for r in moves_csv}
@@ -94,7 +101,8 @@ def read_new_moves(ids_path, moves_csv):
     for name in re.findall(r'"(\w+)"', body):
         row = known.get(name, {})
         out[name] = {"id": int(row["id"]) if row else None,
-                     "power": int(row.get("power") or 0)}
+                     "power": int(row.get("power") or 0),
+                     "type": STARTER_TYPES.get(row.get("type_id"))}
     return out
 
 
@@ -212,6 +220,15 @@ def fitted(best, k, evo, new):
     return moves
 
 
+def starter_floor(moves, types, info, new):
+    """A starter's rows, no attack of its own type before STARTER_FLOOR."""
+    def own_attack(move):
+        data = info.get(move) or new[move]
+        return data["power"] > 0 and data["type"] in types
+    return [(max(fit, STARTER_FLOOR) if own_attack(move) else fit, level,
+             move) for fit, level, move in moves]
+
+
 def trimmed(moves, info):
     """At most MAX_ROWS rows, in level order.  Among the old moves of the
     lowest half, the weakest go first, then the earliest."""
@@ -251,6 +268,8 @@ def build(rom, names, info, newest, evo_level, mode, new, new_rows):
         extra = {m: lv for m, lv in new_rows.get(row["name"], {}).items()
                  if m not in best}
         moves += fitted(extra, 1, evo, new)
+        if dex in STARTERS:
+            moves = starter_floor(moves, row["types"], info, new)
         moves = trimmed(moves, info)
         out[dex] = {"name": row["name"], "group": newest[dex][0], "pace": k,
                     "moves": [(lv, m) for lv, _, m in moves]}
